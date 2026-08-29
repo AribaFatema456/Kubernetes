@@ -1,0 +1,17 @@
+ $ sudo apt-get install curl gpg apt-transport-https --yes
+
+  $ curl -fsSL https://packages.buildkite.com/helm-linux/helm-debian/gpgkey > /tmp/helm.gpg
+
+  $ echo "deb [signed-by=/usr/share/keyrings/helm.gpg] https://packages.buildkite.com/helm-linux/helm-debian/any/ any main" | sudo tee /etc/apt/sources.list.d/helm-stable-debian.list
+
+  $ sudo apt-get update
+
+  $ sudo apt-get install helm -y
+
+  $ helm
+  $ kubectl get all
+  $ helm install my-nginx bitnami/nginx --version 25.1.5
+  $ helm search repo nginx
+  $ helm show chart bitnami/nginx
+  $ helm show all bitnami/nginx
+  $ kubectl get pods
